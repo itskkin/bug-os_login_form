@@ -4,45 +4,117 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewpoint" content="width=device-width
-    initial-scale=1.0">
-    <title> Simple Login Form </title>
-    <link rel="stylesheet" href="style.css"   
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Login Form</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <div class="wrapper">
-        <form action="">
-            <h1>Login</h1>
-            <div class="input-box">
-                <input type="text" placeholder="Username"
-                required>
-                <ion-icon class="i" name="person-outline"></ion-icon>
+<div class="wrapper"> <!-- wrapper div para sa login form container -->
+    <form id="loginForm" aria-label="Login Form" novalidate> 
+        <h1>Login</h1> 
+
+        <!-- Username / Email -->
+        <div class="input-box"> <!-- div para sa input field sa username@email -->
+            <label for="username" class="sr-only">Username</label> <!-- label para sa username -->
+            <input type="text" id="username" placeholder="Username (admin@gmail.com)" required
+                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                title="Enter a valid email (e.g., admin@email.com)"> <!-- input para sa username@email nga kinahanglan sakto ang format -->
+            <ion-icon class="i" name="person-outline"></ion-icon> <!-- icon para sa username input -->
+            <div class="error" id="username-error"></div> <!-- error message kung sayop ang email -->
+        </div>
+
+        <!-- Password input-box -->
+        <div class="input-box"> <!-- para sa password input field -->
+            <label for="password" class="sr-only">Password</label> <!-- label para sa password -->
+            <input type="password" id="password" placeholder="Password" required minlength="8"
+                title="Password must be at least 8 characters"> <!-- input para sa password nga dapat greater or equal  to 8 characters  -->
+            <ion-icon class="i" name="lock-closed-outline"></ion-icon> <!-- icon para sa password input -->
+            <div class="error" id="password-error"></div> <!-- error message kung sayop ang password -->
+        </div>
+
+
+            <!-- remember me and forgot pass -->
+            <div class="remember-forgot">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot password?</a>
             </div>
 
-            <div class="input-box">
-                <input type="password" placeholder="Password"
-                required>
-                <ion-icon class="i" name="lock-closed-outline"></ion-icon>
-            </div>
+            <!-- for login button -->
+            <button type="submit" class="btn">Log In</button>
 
-            <div>
-                <div class="remember-forgot">
-                <label><input type="checkbox"> Remember me
-                </label>
-                <a href="#">Forget password?</a>
-            </div>
-
-            <button type="submit" class="btn">Login</button>
-
-            </div>
-                <div class="register">
-                <p>Don't have an account?</p>
-                <a href="#">Sign-Up</a>
+            <!-- sign-ups -->
+            <div class="register">
+                <p>Don't have an account? <a href="#">Sign-Up</a></p>
             </div>
         </form>
     </div>
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+
+    <!-- ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script> 
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Validation Script -->
+    <script>
+        // Kuhaon ang mga input fields ug error divs
+        const usernameInput = document.getElementById('username'); // username input
+        const usernameError = document.getElementById('username-error'); // username error
+        const passwordInput = document.getElementById('password'); // password input
+        const passwordError = document.getElementById('password-error'); // password error
+        const loginForm = document.getElementById('loginForm'); // login form element
+
+        // Real-time username validation
+        usernameInput.addEventListener('input', () => {
+            const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i; // email regex
+            if (!emailPattern.test(usernameInput.value)) {
+                usernameError.textContent = "Enter a valid email"; // error kung dili valid and email or ang format
+            } else {
+                usernameError.textContent = ""; // clear error kung valid
+            }
+        });
+
+        // real-time password validation (minimum 8 chars)
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            if (password.length < 8) {
+                passwordError.textContent = "Password must be at least 8 characters long"; // error message if less than 8 ang pass
+            } else {
+                passwordError.textContent = ""; // clear error kung valid
+            }
+        });
+
+        // form submit validation ug redirect sa dashboard after authentication
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // I-prevent ang normal form submit
+
+            const email = usernameInput.value.trim(); // kuhaon ang username@email
+            const password = passwordInput.value.trim(); // kuhaon ang password
+
+            let valid = true;
+
+            // username checking
+            const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+            if (!emailPattern.test(email)) {
+                usernameError.textContent = "Enter a valid email";
+                valid = false;
+            } else {
+                usernameError.textContent = "";
+            }
+
+            // password checkinmg
+            if (password.length < 8) {
+                passwordError.textContent = "Password must be at least 8 characters long";
+                valid = false;
+            } else {
+                passwordError.textContent = "";
+            }
+
+            // Kung valid tanan, redirect sa welcome
+            if (valid) {
+                window.location.href = "welcome.html"; // redirect sa welcome page
+            }
+        });
+    </script>
 </body>
+
 </html>
